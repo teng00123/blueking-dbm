@@ -29,7 +29,7 @@ class FlowTree(models.Model):
     status = models.CharField(
         _("流程状态"), default=StateType.CREATED.value, choices=StateType.get_choices(), max_length=20
     )
-    created_by = models.CharField(_("流程创建人"), max_length=20, null=True)
+    created_by = models.CharField(_("流程创建人"), max_length=100, null=True)
     created_at = models.DateTimeField(_("启动时间"), auto_now_add=True, blank=True)
     updated_at = models.DateTimeField(_("流程结束时间"), auto_now=True, blank=True)
     is_expired = models.BooleanField(_("是否已经过期"), default=False, help_text=_("运行时被定期清理即为过期"))
