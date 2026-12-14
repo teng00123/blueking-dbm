@@ -22,7 +22,7 @@ class K8sVmStorageScaleOutSerializer(serializers.Serializer):
     bk_biz_id = serializers.IntegerField(min_value=1)
     cluster_id = serializers.IntegerField(min_value=1)
     target_replicas = serializers.IntegerField(min_value=1, max_value=480)
-    created_by = serializers.CharField(max_length=20)
+    created_by = serializers.CharField(max_length=100)
     uid = serializers.IntegerField(required=False, min_value=1, help_text=_("真实 DBM 单据 ID；不传则独立运行"))
 
 
